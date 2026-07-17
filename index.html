@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>anna bilyk - about me</title>
+<meta name="description" content="Anna Bilyk - Ukrainian-Irish student in Dublin. Rust, Python, game engines, robotics, and art.">
+
+<!-- favicon: the Sylvester snake head -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5f3f0'/%3E%3Cg fill='none' stroke='%231e2a4a' stroke-width='2.4'%3E%3Ccircle cx='9.5' cy='10' r='4.2'/%3E%3Ccircle cx='22.5' cy='10' r='4.2'/%3E%3Ccircle cx='16' cy='17.5' r='8.8'/%3E%3Ccircle cx='16' cy='17.5' r='3.2'/%3E%3C/g%3E%3Ccircle cx='16' cy='17.5' r='1.4' fill='%231e2a4a'/%3E%3C/svg%3E">
+
+<!-- social preview (free - just HTML the messaging apps read) -->
+<meta property="og:title" content="anna bilyk">
+<meta property="og:description" content="Ukrainian-Irish student in Dublin. Rust, Python, robotics, and art.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://annazeit.github.io/">
+<meta property="og:image" content="https://github.com/annazeit.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & TOKENS
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ededee;
+  --hero-base: #c8d4de;
+  --indigo: #1e2a4a;
+  --steel: #7b9eb9;
+  --rose: #c9a9a6;
+  --card: #f5f3f0;
+  --ink: #1a1a1f;
+  --grey: #6b6b7b;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(123, 158, 185, 0.35); }
+
+img, svg { display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Hide native cursor on pointer devices - custom cursor takes over */
+@media (hover: hover) and (pointer: fine) {
+  body, a, button { cursor: none; }
+}
+
+/* ============================================================
+   SHARED TYPE STYLES
+   ============================================================ */
+.label {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: var(--grey);
+}
+
+.section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--indigo);
+  line-height: 1.2;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+section {
+  position: relative;
+  scroll-margin-top: 72px; /* keep the fixed nav from covering headings */
+}
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--steel);
+  z-index: 10001;
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+#cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+  /* difference blend inverts against whatever is underneath:
+     dark arrow on light sections, light arrow on the navy ones */
+  mix-blend-mode: difference;
+}
+#cursor svg {
+  display: block;
+  transform-origin: 0 0; /* scale from the arrow tip */
+  transition: transform 0.25s var(--ease-out);
+}
+#cursor.cursor--hover svg {
+  transform: scale(1.35);
+}
+@media (hover: none), (pointer: coarse) {
+  #cursor { display: none; }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px 48px;
+  background: transparent;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
+}
+nav.scrolled {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(237, 237, 238, 0.7);
+  padding: 18px 48px;
+}
+.nav-brand {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--indigo);
+}
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+.nav-link {
+  position: relative;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--indigo);
+  padding: 4px 2px;
+  will-change: transform;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--indigo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #c8d4de 0%, #b8c9d8 50%, #d4c8ce 100%);
+  background-size: 300% 300%;
+  animation: heroGradient 12s ease-in-out infinite alternate;
+}
+@keyframes heroGradient {
+  0%   { background-position: 0% 40%; }
+  50%  { background-position: 55% 90%; }
+  100% { background-position: 100% 30%; }
+}
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-snake {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.particle {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  animation-name: particleFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.particle-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  animation-name: particleSway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes particleFloat {
+  from { transform: translateY(0); }
+  to   { transform: translateY(calc(-100vh - 40px)); }
+}
+@keyframes particleSway {
+  from { transform: translateX(-14px); }
+  to   { transform: translateX(14px); }
+}
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 48px;
+  will-change: transform;
+}
+.hero-inner { max-width: 620px; }
+.hero-label { margin-bottom: 28px; }
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 90px;
+  font-weight: 200;
+  letter-spacing: 0.15em;
+  color: var(--indigo);
+  line-height: 1.05;
+  min-height: 1.1em;
+  white-space: nowrap;
+}
+.hero-caret {
+  color: var(--steel);
+  font-weight: 300;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.hero-intro {
+  margin-top: 30px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink);
+  max-width: 460px;
+}
+.hero-rule {
+  width: 120px;
+  height: 1px;
+  background: var(--steel);
+  opacity: 0.4;
+  margin: 34px 0 26px;
+}
+.hero-stats {
+  display: flex;
+  gap: 36px;
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 1px;
+  height: 52px;
+  background: rgba(30, 42, 74, 0.15);
+  overflow: hidden;
+}
+.scroll-indicator::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(30, 42, 74, 0.55);
+  animation: scrollPulse 2.2s var(--ease-out) infinite;
+}
+@keyframes scrollPulse {
+  0%   { transform: translateY(-100%); }
+  55%  { transform: translateY(100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ============================================================
+   SCROLL REVEALS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
+.projects { padding: 40px 0 60px; }
+.section-head { margin-bottom: 40px; }
+.section-head .label { display: block; margin-bottom: 14px; }
+
+.carousel {
+  display: flex;
+  gap: 28px;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+  padding: 20px 48px 44px;
+  max-width: 1100px;
+  margin: 0 auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.carousel.dragging .project-card { pointer-events: none; }
+
+.project-card {
+  position: relative;
+  flex: 0 0 340px;
+  scroll-snap-align: start;
+  background: var(--card);
+  border-radius: 2px;
+  box-shadow: 0 4px 30px rgba(30, 42, 74, 0.07);
+  padding: 40px 34px 34px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+              opacity 0.65s var(--ease-out);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+}
+.project-card[data-accent="steel"]::before { background: var(--steel); }
+.project-card[data-accent="powder"]::before { background: #b8c9d8; }
+.project-card[data-accent="indigo"]::before { background: var(--indigo); }
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(30, 42, 74, 0.1);
+}
+.project-card.reveal.visible:hover { transform: translateY(-6px); }
+
+.card-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: var(--grey);
+  margin-bottom: 18px;
+}
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--indigo);
+  margin-bottom: 4px;
+}
+.card-date {
+  font-size: 12px;
+  color: var(--grey);
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+.card-status {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--grey);
+}
+.card-body {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 26px;
+}
+.card-link {
+  position: relative;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--indigo);
+  padding-bottom: 3px;
+}
+.card-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--indigo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.card-link:hover::after { transform: scaleX(1); }
+.card-link--muted {
+  color: var(--grey);
+  pointer-events: none;
+}
+
+/* ============================================================
+   LANGUAGES
+   ============================================================ */
+.languages { padding: 30px 0 110px; }
+.lang-list { border-top: 1px solid rgba(30, 42, 74, 0.12); }
+.lang-row {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  align-items: baseline;
+  gap: 28px;
+  padding: 28px 4px;
+  border-bottom: 1px solid rgba(30, 42, 74, 0.12);
+}
+.lang-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--indigo);
+}
+.lang-use {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+}
+.lang-since {
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--grey);
+  justify-self: end;
+}
+
+/* ============================================================
+   EDUCATION
+   ============================================================ */
+.education {
+  background: var(--indigo);
+  padding: 120px 0;
+}
+.education .label { color: var(--steel); }
+.education .section-heading { color: var(--card); }
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 56px;
+}
+.edu-card {
+  border-left: 3px solid var(--steel);
+  padding: 6px 0 6px 26px;
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+}
+.education.visible .edu-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+.education.visible .edu-card:nth-child(1) { transition-delay: 0s; }
+.education.visible .edu-card:nth-child(2) { transition-delay: 0.12s; }
+.education.visible .edu-card:nth-child(3) { transition-delay: 0.24s; }
+.education.visible .edu-card:nth-child(4) { transition-delay: 0.36s; }
+.edu-institution {
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--steel);
+  margin-bottom: 10px;
+}
+.edu-programme {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--card);
+  margin-bottom: 8px;
+}
+.edu-school {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 56px;
+  margin-bottom: 64px;
+}
+.edu-card--plain {
+  border-left: none;
+  padding-left: 0;
+}
+.subject-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+.chip {
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--card);
+  border: 1px solid rgba(123, 158, 185, 0.45);
+  border-radius: 2px;
+  padding: 7px 14px;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.chip:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+.edu-date {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 240, 0.55);
+}
+.edu-subheading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--card);
+  margin-bottom: 36px;
+}
+.edu-link {
+  position: relative;
+  transition: color 0.25s ease;
+}
+.edu-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.edu-link:hover { color: var(--rose); }
+.edu-link:hover::after { transform: scaleX(1); }
+
+/* ============================================================
+   LINKS
+   ============================================================ */
+.links {
+  background: var(--indigo);
+  padding: 130px 0;
+  text-align: center;
+}
+.links .label { color: var(--steel); margin-bottom: 40px; display: block; }
+.links-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+.big-link {
+  position: relative;
+  display: inline-block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--card);
+  transition: color 0.25s ease;
+}
+.big-link:hover { color: var(--rose); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--bg);
+  padding: 56px 0;
+}
+.footer-inner {
+  display: flex;
+  justify-content: center;
+}
+.footer-copy {
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: var(--grey);
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal, .edu-card { opacity: 1 !important; transform: none !important; }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero-name { font-size: 64px; }
+  .edu-grid, .edu-school { grid-template-columns: 1fr; }
+  .lang-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .lang-since { justify-self: start; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 26px; }
+  nav {
+    padding: 16px 26px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  nav.scrolled { padding: 12px 26px; }
+  .nav-links { gap: 14px; }
+  .nav-link { letter-spacing: 0.12em; font-size: 10px; white-space: nowrap; }
+  .hero-content { padding: 0 26px; }
+  .hero-name { font-size: 44px; letter-spacing: 0.1em; }
+  .section-heading { font-size: 36px; }
+  .projects { padding: 20px 0 40px; }
+  .carousel {
+    flex-direction: column;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding: 10px 26px 20px;
+    cursor: default;
+    gap: 24px;
+  }
+  .project-card { flex: 1 1 auto; }
+  .education { padding: 80px 0; }
+  .links { padding: 90px 0; }
+  .big-link { font-size: 28px; }
+  .divider { padding: 44px 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="cursor" aria-hidden="true">
+  <svg width="18" height="24" viewBox="0 0 14 21" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 0 0 L 0 17 L 4.5 13 L 7 19 L 9.5 18 L 7 12 L 13 12 Z" fill="#ffffff"/>
+  </svg>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="nav">
+  <a class="nav-brand" href="#about">anna bilyk</a>
+  <div class="nav-links">
+    <a class="nav-link" href="#about">about</a>
+    <a class="nav-link" href="#projects">projects</a>
+    <a class="nav-link" href="#languages">programming languages</a>
+    <a class="nav-link" href="#education">education</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="about">
+
+  <!-- Noise texture overlay -->
+  <svg class="hero-noise" xmlns="http://www.w3.org/2000/svg">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+
+  <!-- Floating particles (populated by JS) -->
+  <div class="hero-particles" id="particles"></div>
+
+  <!-- Sylvester-inspired snake that follows the cursor -->
+  <canvas class="hero-snake" id="snakeCanvas" aria-hidden="true"></canvas>
+
+  <div class="hero-content" id="heroContent">
+    <div class="hero-inner">
+      <p class="label hero-label">/ about me /</p>
+      <h1 class="hero-name"><span id="typed"></span><span class="hero-caret" id="caret">|</span></h1>
+      <p class="hero-intro">I'm a 17 year old Ukrainian-born student living in Ireland.
+        Currently in sixth year but building small projects along the way. I have a keen
+        interest in maths, physics, programming and art. This is a space for me to display
+        my work and interests.</p>
+      <div class="hero-rule"></div>
+      <div class="hero-stats">
+        <span class="label">/ Dublin, Ireland /</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true"></div>
+</section>
+
+<!-- ============================================================
+     PROJECTS
+     ============================================================ -->
+<section class="projects" id="projects">
+  <div class="container section-head reveal">
+    <h2 class="section-heading">projects</h2>
+  </div>
+
+  <div class="carousel" id="carousel">
+    <article class="project-card reveal" data-accent="steel">
+      <p class="card-tag">Rust</p>
+      <h3 class="card-title">Sylvester</h3>
+      <p class="card-date">Started in June 2024</p>
+      <p class="card-body">A small game inspired by flOw - a snake-like creature
+        swimming through a minimal world. Written in Rust with the Bevy engine.
+        Unfinished, and that's fine.</p>
+      <a class="card-link" href="https://github.com/annazeit/Sylvester" target="_blank" rel="noopener">view on github &rarr;</a>
+      <span class="card-status">still in progress</span>
+    </article>
+
+    <article class="project-card reveal" data-accent="powder">
+      <p class="card-tag">Rust</p>
+      <h3 class="card-title">Bevy Blog</h3>
+      <p class="card-date">Started in February 2025</p>
+      <p class="card-body">Write-ups from learning Rust and Bevy - setting up a
+        camera, drawing with gizmos, collisions, ECS, even running Bevy in the
+        browser. Simple examples, explained as well as I can.</p>
+      <a class="card-link" href="https://annazeit.github.io/blog/" target="_blank" rel="noopener">read the blog &rarr;</a>
+      <span class="card-status">still in progress</span>
+    </article>
+
+    <article class="project-card reveal" data-accent="indigo">
+      <p class="card-tag">Python &middot; C++</p>
+      <h3 class="card-title">Robotics Project</h3>
+      <p class="card-date">Started in June 2026</p>
+      <p class="card-body">Building an autonomous robot using a Yahboom Jetson Orin Nano
+        Super. Ongoing - combining hardware, Python, and a lot of trial and error.</p>
+      <a class="card-link" href="https://github.com/annazeit/rosrover" target="_blank" rel="noopener">view on github &rarr;</a>
+      <span class="card-status">still in progress</span>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================
+     LANGUAGES
+     ============================================================ -->
+<section class="languages" id="languages">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-heading">programming languages</h2>
+    </div>
+    <div class="lang-list">
+      <div class="lang-row reveal">
+        <span class="lang-name">Python</span>
+        <span class="lang-use">rosrover</span>
+        <span class="lang-since">since 2023</span>
+      </div>
+      <div class="lang-row reveal">
+        <span class="lang-name">Rust</span>
+        <span class="lang-use">Sylvester &middot; Bevy Blog</span>
+        <span class="lang-since">since 2024</span>
+      </div>
+      <div class="lang-row reveal">
+        <span class="lang-name">C++</span>
+        <span class="lang-use">rosrover</span>
+        <span class="lang-since">since 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION
+     ============================================================ -->
+<section class="education" id="education">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-heading">education</h2>
+    </div>
+
+    <div class="edu-school">
+      <div class="edu-card">
+        <p class="edu-institution">Currently in 6th year at</p>
+        <p class="edu-programme"><a class="edu-link" href="https://www.straphaelas.ie/" target="_blank" rel="noopener">St Raphaela's Secondary School</a></p>
+        <p class="edu-date">Sep 2021 - May 2027</p>
+      </div>
+      <div class="edu-card edu-card--plain">
+        <p class="edu-institution">Leaving Cert Subjects</p>
+        <div class="subject-chips">
+          <span class="chip">Maths</span>
+          <span class="chip">English</span>
+          <span class="chip">Irish</span>
+          <span class="chip">Spanish</span>
+          <span class="chip">Physics</span>
+          <span class="chip">Chemistry</span>
+          <span class="chip">Applied Maths</span>
+          <span class="chip">Art</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="edu-subheading reveal">extracurriculars</h3>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <p class="edu-institution">DIVA, D&uacute;n Laoghaire</p>
+        <p class="edu-programme"><a class="edu-link" href="https://www.divadunlaoghaire.com/" target="_blank" rel="noopener">Creative Art Classes</a></p>
+        <p class="edu-date">Nov 2024 - Jul 2025</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-institution">CTYI at DCU</p>
+        <p class="edu-programme"><a class="edu-link" href="https://www.dcu.ie/ctyi/secondary-school-students-early-university-entrance-eue" target="_blank" rel="noopener">Early University Entrance (EUE) Programme, Physics</a></p>
+        <p class="edu-date">Sep 2024 - May 2025</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-institution">Walton Club, Trinity College Dublin</p>
+        <p class="edu-programme"><a class="edu-link" href="https://www.tcd.ie/waltonclub/saturday-club.php" target="_blank" rel="noopener">Saturday STEM Club</a></p>
+        <p class="edu-date">Jan 2026 - May 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LINKS
+     ============================================================ -->
+<section class="links">
+  <div class="container reveal">
+    <span class="label">/ find me /</span>
+    <div class="links-list">
+      <a class="big-link" href="https://github.com/annazeit" target="_blank" rel="noopener">github</a>
+      <a class="big-link" href="https://www.linkedin.com/in/anna-bilyk-40647b321/" target="_blank" rel="noopener">linkedin</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container footer-inner">
+    <p class="footer-copy">&copy; anna bilyk</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+
+  /* ==========================================================
+     CUSTOM CURSOR - lerp trail, hover growth
+     ========================================================== */
+  (function customCursor() {
+    if (isTouch) return;
+    var cursor = document.getElementById('cursor');
+    var mouseX = -100, mouseY = -100;
+    var curX = -100, curY = -100;
+
+    document.addEventListener('mousemove', function (e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    (function tick() {
+      curX = lerp(curX, mouseX, 0.3);
+      curY = lerp(curY, mouseY, 0.3);
+      cursor.style.transform = 'translate3d(' + curX + 'px,' + curY + 'px,0)';
+      requestAnimationFrame(tick);
+    })();
+
+    var hoverables = document.querySelectorAll('a, button, .big-link, .card-link');
+    hoverables.forEach(function (el) {
+      el.addEventListener('mouseenter', function () { cursor.classList.add('cursor--hover'); });
+      el.addEventListener('mouseleave', function () { cursor.classList.remove('cursor--hover'); });
+    });
+  })();
+
+  /* ==========================================================
+     TYPEWRITER HERO NAME
+     ========================================================== */
+  (function typewriter() {
+    var text = 'anna bilyk';
+    var typed = document.getElementById('typed');
+    var caret = document.getElementById('caret');
+
+    if (prefersReducedMotion) {
+      typed.textContent = text;
+      caret.style.display = 'none';
+      return;
+    }
+
+    caret.style.opacity = '1';
+    var i = 0;
+
+    function typeNext() {
+      if (i < text.length) {
+        typed.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeNext, 80);
+      } else {
+        blinkCaret();
+      }
+    }
+
+    function blinkCaret() {
+      var blinks = 0;
+      var visible = true;
+      var interval = setInterval(function () {
+        visible = !visible;
+        caret.style.opacity = visible ? '1' : '0';
+        if (visible) {
+          blinks++;
+          if (blinks >= 3) {
+            clearInterval(interval);
+            // fade out over 0.4s (transition already on element)
+            setTimeout(function () { caret.style.opacity = '0'; }, 200);
+          }
+        }
+      }, 500);
+    }
+
+    setTimeout(typeNext, 450);
+  })();
+
+  /* ==========================================================
+     SCROLL: nav blur + progress bar (rAF-throttled)
+     ========================================================== */
+  (function scrollEffects() {
+    var nav = document.getElementById('nav');
+    var progress = document.getElementById('scroll-progress');
+    var ticking = false;
+
+    function update() {
+      var y = window.scrollY || window.pageYOffset;
+      nav.classList.toggle('scrolled', y > 40);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+
+    update();
+  })();
+
+  /* ==========================================================
+     SCROLL-TRIGGERED REVEALS with stagger
+     ========================================================== */
+  (function reveals() {
+    var revealEls = document.querySelectorAll('.reveal');
+
+    // Stagger siblings that reveal together (project cards share a parent)
+    var groups = {};
+    revealEls.forEach(function (el) {
+      var key = el.parentElement ? el.parentElement.className : '';
+      if (!groups[key]) groups[key] = [];
+      el.style.transitionDelay = (groups[key].length * 0.08) + 's';
+      groups[key].push(el);
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(function (el) { observer.observe(el); });
+
+    // Education section: staggered card slide-in handled via CSS delays
+    var education = document.querySelector('.education');
+    var eduObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          eduObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    eduObserver.observe(education);
+  })();
+
+  /* ==========================================================
+     PARALLAX HERO - content shifts subtly with the mouse
+     ========================================================== */
+  (function heroParallax() {
+    if (isTouch || prefersReducedMotion) return;
+
+    var hero = document.querySelector('.hero');
+    var content = document.getElementById('heroContent');
+
+    var targetX = 0, targetY = 0;
+    var conX = 0, conY = 0;
+    var active = false;
+
+    hero.addEventListener('mousemove', function (e) {
+      var rect = hero.getBoundingClientRect();
+      // normalised -1..1 from centre
+      targetX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      targetY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      active = true;
+    });
+
+    hero.addEventListener('mouseleave', function () {
+      targetX = 0;
+      targetY = 0;
+    });
+
+    (function tick() {
+      // content moves with the mouse, max 6px
+      conX = lerp(conX, targetX * 6, 0.06);
+      conY = lerp(conY, targetY * 6, 0.06);
+
+      if (active) {
+        content.style.transform = 'translate3d(' + conX + 'px,' + conY + 'px,0)';
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  /* ==========================================================
+     MAGNETIC NAV LINKS
+     ========================================================== */
+  (function magneticNav() {
+    if (isTouch || prefersReducedMotion) return;
+
+    var links = document.querySelectorAll('.nav-link');
+    var RADIUS = 60;
+    var MAX_OFFSET = 5;
+
+    document.addEventListener('mousemove', function (e) {
+      links.forEach(function (link) {
+        var rect = link.getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        var dx = e.clientX - cx;
+        var dy = e.clientY - cy;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < RADIUS) {
+          var pull = 1 - dist / RADIUS; // 0..1, stronger when closer
+          var ox = (dx / dist || 0) * MAX_OFFSET * pull;
+          var oy = (dy / dist || 0) * MAX_OFFSET * pull;
+          link.style.transition = 'transform 0.15s ease-out';
+          link.style.transform = 'translate(' + ox + 'px,' + oy + 'px)';
+        } else if (link.style.transform && link.style.transform !== 'translate(0px, 0px)') {
+          link.style.transition = 'transform 0.35s ' + 'cubic-bezier(0.16, 1, 0.3, 1)';
+          link.style.transform = 'translate(0px, 0px)';
+        }
+      });
+    });
+  })();
+
+  /* ==========================================================
+     CAROUSEL - click-and-drag with momentum
+     ========================================================== */
+  (function carouselDrag() {
+    if (isTouch) return; // native touch scrolling on mobile
+
+    var carousel = document.getElementById('carousel');
+    var isDown = false;
+    var startX = 0;
+    var startScroll = 0;
+    var velocity = 0;
+    var lastX = 0;
+    var lastT = 0;
+    var momentumId = null;
+    var moved = 0;
+
+    carousel.addEventListener('mousedown', function (e) {
+      isDown = true;
+      moved = 0;
+      startX = e.pageX;
+      startScroll = carousel.scrollLeft;
+      lastX = e.pageX;
+      lastT = performance.now();
+      velocity = 0;
+      if (momentumId) {
+        cancelAnimationFrame(momentumId);
+        momentumId = null;
+        carousel.classList.remove('dragging');
+      }
+      // NOTE: no preventDefault and no 'dragging' class here - a plain
+      // click must reach the card links. Dragging engages on movement.
+    });
+
+    window.addEventListener('mousemove', function (e) {
+      if (!isDown) return;
+      var dx = e.pageX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      if (moved <= 4) return; // treat as a click until real movement
+
+      carousel.classList.add('dragging');
+      e.preventDefault();
+      carousel.scrollLeft = startScroll - dx;
+
+      var now = performance.now();
+      var dt = now - lastT;
+      if (dt > 0) {
+        velocity = (e.pageX - lastX) / dt; // px per ms
+        lastX = e.pageX;
+        lastT = now;
+      }
+    });
+
+    window.addEventListener('mouseup', function () {
+      if (!isDown) return;
+      isDown = false;
+
+      // Momentum: continue scrolling with ease-out decay
+      var v = -velocity * 14; // convert to px-per-frame impulse
+      function momentum() {
+        if (Math.abs(v) < 0.4) {
+          carousel.classList.remove('dragging');
+          momentumId = null;
+          return;
+        }
+        carousel.scrollLeft += v;
+        v *= 0.94;
+        momentumId = requestAnimationFrame(momentum);
+      }
+      if (Math.abs(v) >= 0.4 && moved > 4) {
+        momentumId = requestAnimationFrame(momentum);
+      } else {
+        carousel.classList.remove('dragging');
+      }
+    });
+
+    // Suppress accidental link clicks after a drag
+    carousel.addEventListener('click', function (e) {
+      if (moved > 6) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  })();
+
+  /* ==========================================================
+     SYLVESTER SNAKE - segment chain that swims after the cursor
+     ========================================================== */
+  (function snake() {
+    if (prefersReducedMotion) return;
+
+    var hero = document.querySelector('.hero');
+    var canvas = document.getElementById('snakeCanvas');
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+
+    function resize() {
+      W = hero.clientWidth;
+      H = hero.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // The snake: a chain of points. Only the head is steered;
+    // every other segment just keeps a fixed distance from the
+    // one in front - the S-curve motion emerges from that rule.
+    var COUNT = 24;
+    var SPACING = 22;
+    var segs = [];
+    for (var i = 0; i < COUNT; i++) {
+      segs.push({ x: W * 0.72, y: H * 0.3 + i * SPACING });
+    }
+
+    var mouse = { x: null, y: null };
+    var lastMove = -10000;
+    var IDLE_AFTER = 2500; // ms without movement -> wander on its own
+
+    hero.addEventListener('mousemove', function (e) {
+      var rect = hero.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+      lastMove = performance.now();
+    });
+    hero.addEventListener('mouseleave', function () {
+      lastMove = -10000; // go back to wandering
+    });
+
+    // Invisible wander point: slow layered sine waves feel like
+    // aimless swimming rather than a mechanical circle.
+    function wanderTarget(t) {
+      return {
+        x: W * 0.5 + Math.sin(t * 0.00037) * W * 0.32 + Math.sin(t * 0.00011 + 2) * W * 0.10,
+        y: H * 0.45 + Math.cos(t * 0.00029 + 1) * H * 0.26 + Math.sin(t * 0.00017) * H * 0.08
+      };
+    }
+
+    function frame(now) {
+      var idle = isTouch || mouse.x === null || (now - lastMove > IDLE_AFTER);
+      var target = idle ? wanderTarget(now) : mouse;
+
+      // head swims lazily toward the target
+      var head = segs[0];
+      head.x = lerp(head.x, target.x, 0.045);
+      head.y = lerp(head.y, target.y, 0.045);
+
+      // each segment trails the one before it at a fixed distance
+      for (var i = 1; i < COUNT; i++) {
+        var prev = segs[i - 1];
+        var s = segs[i];
+        var dx = s.x - prev.x;
+        var dy = s.y - prev.y;
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        s.x = prev.x + (dx / d) * SPACING;
+        s.y = prev.y + (dy / d) * SPACING;
+      }
+
+      draw(now);
+      requestAnimationFrame(frame);
+    }
+
+    var INK = '30, 42, 74';
+
+    function ring(x, y, r) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Node design based on the actual Sylvester snake:
+    // hollow rings joined by a spine, each ring carrying two
+    // antennae (small ring -> line -> dot) swept backward, and a
+    // head with two ear rings and a bullseye centre.
+    function draw(now) {
+      ctx.clearRect(0, 0, W, H);
+
+      // wiggled positions + travel direction for every segment
+      var pts = [];
+      for (var i = 0; i < COUNT; i++) {
+        var s = segs[i];
+        var prev = segs[Math.max(i - 1, 0)];
+        var next = segs[Math.min(i + 1, COUNT - 1)];
+        var ang = Math.atan2(prev.y - next.y, prev.x - next.x);
+        var wig = Math.sin(now * 0.004 + i * 0.55) * 2.2 * (i / (COUNT - 1));
+        pts.push({
+          x: s.x + Math.cos(ang + Math.PI / 2) * wig,
+          y: s.y + Math.sin(ang + Math.PI / 2) * wig,
+          ang: ang
+        });
+      }
+
+      // spine: a soft gradient curve running through the body
+      var grad = ctx.createLinearGradient(
+        pts[COUNT - 1].x, pts[COUNT - 1].y, pts[0].x, pts[0].y);
+      grad.addColorStop(0, 'rgba(201, 169, 166, 0.4)');    // dusty rose tail
+      grad.addColorStop(0.55, 'rgba(123, 158, 185, 0.4)'); // steel middle
+      grad.addColorStop(1, 'rgba(30, 42, 74, 0.4)');       // indigo head
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (var j = 1; j < COUNT; j++) ctx.lineTo(pts[j].x, pts[j].y);
+      ctx.stroke();
+
+      // body nodes, tail to neck - all the same size, like the real snake
+      ctx.strokeStyle = 'rgba(' + INK + ', 0.3)';
+      ctx.fillStyle = 'rgba(' + INK + ', 0.3)';
+      for (var k = COUNT - 1; k >= 1; k--) {
+        var p = pts[k];
+        var r = 5;
+
+        ctx.lineWidth = 2.1;
+        ring(p.x, p.y, r);
+
+        for (var side = -1; side <= 1; side += 2) {
+          var bAng = p.ang + side * 2.35; // swept backward-outward
+          var smallR = 1.8;
+          var bx = p.x + Math.cos(bAng) * (r + smallR);
+          var by = p.y + Math.sin(bAng) * (r + smallR);
+
+          ctx.lineWidth = 1;
+          ring(bx, by, smallR);
+
+          var L = r * 3.4; // long antennae, like the original
+          var tx = bx + Math.cos(bAng) * L;
+          var ty = by + Math.sin(bAng) * L;
+          ctx.beginPath();
+          ctx.moveTo(bx + Math.cos(bAng) * smallR, by + Math.sin(bAng) * smallR);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(tx, ty, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // head: big ring, two ear rings, bullseye centre
+      var hp = pts[0];
+      var rH = 9;
+      ctx.strokeStyle = 'rgba(' + INK + ', 0.5)';
+      ctx.fillStyle = 'rgba(' + INK + ', 0.5)';
+
+      for (var es = -1; es <= 1; es += 2) { // ears first, head ring overlaps them
+        var eAng = hp.ang + es * 0.85;
+        var er = rH * 0.5;
+        var ex = hp.x + Math.cos(eAng) * (rH + er * 0.4);
+        var ey = hp.y + Math.sin(eAng) * (rH + er * 0.4);
+        ctx.lineWidth = 2.4;
+        ring(ex, ey, er);
+      }
+
+      ctx.lineWidth = 3.2;
+      ring(hp.x, hp.y, rH);
+
+      ctx.lineWidth = 1.8;
+      ring(hp.x, hp.y, rH * 0.36);
+      ctx.beginPath();
+      ctx.arc(hp.x, hp.y, rH * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(frame);
+  })();
+
+  /* ==========================================================
+     FLOATING HERO PARTICLES -18, subtle, upward drift
+     ========================================================== */
+  (function particles() {
+    if (prefersReducedMotion) return;
+
+    var host = document.getElementById('particles');
+    var COLORS = ['#7b9eb9', '#c9a9a6'];
+    var COUNT = 18;
+    var frag = document.createDocumentFragment();
+
+    for (var i = 0; i < COUNT; i++) {
+      var size = 2 + Math.random() * 2;                 // 2-4px
+      var floatDur = 60 + Math.random() * 60;           // 60-120s full cycle
+      var swayDur = 6 + Math.random() * 8;              // gentle horizontal drift
+      var opacity = 0.15 + Math.random() * 0.15;        // 0.15-0.3
+
+      var p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.animationDuration = floatDur + 's';
+      p.style.animationDelay = (-Math.random() * floatDur) + 's'; // distribute along path
+
+      var inner = document.createElement('div');
+      inner.className = 'particle-inner';
+      inner.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      inner.style.opacity = opacity;
+      inner.style.animationDuration = swayDur + 's';
+      inner.style.animationDelay = (-Math.random() * swayDur) + 's';
+
+      p.appendChild(inner);
+      frag.appendChild(p);
+    }
+    host.appendChild(frag);
+  })();
+
+})();
+</script>
+</body>
+</html>
