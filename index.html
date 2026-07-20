@@ -305,6 +305,23 @@ nav.scrolled {
   display: flex;
   gap: 36px;
 }
+.cv-button {
+  display: inline-block;
+  margin-top: 36px;
+  padding: 13px 32px;
+  border: 1px solid var(--indigo);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--indigo);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.cv-button:hover {
+  background: var(--indigo);
+  color: var(--card);
+}
 .scroll-indicator {
   position: absolute;
   bottom: 36px;
@@ -766,6 +783,7 @@ footer {
       <div class="hero-stats">
         <span class="label">/ Dublin, Ireland /</span>
       </div>
+      <a class="cv-button" href="Anna_Bilyk_CV.pdf" target="_blank" rel="noopener">view my cv</a>
     </div>
   </div>
 
